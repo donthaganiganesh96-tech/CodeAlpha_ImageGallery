@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Studio | Interactive Image Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-top">
+            <span class="badge">CodeAlpha • Task 01</span>
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Light/Dark Theme" title="Switch Theme">
+                <span class="theme-icon">☀️</span>
+            </button>
+        </div>
+        <h1>Lumina Visual Gallery</h1>
+        <p>Curated high-resolution photography with interactive inspection &amp; collections</p>
+
+        <!-- Search & Layout Controls -->
+        <div class="toolbar">
+            <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search by title, mood, or location..."
+                    autocomplete="off">
+                <button id="clear-search" class="clear-search hidden" aria-label="Clear search">&times;</button>
+            </div>
+
+            <div class="view-controls" role="group" aria-label="Gallery Layout">
+                <button class="view-btn active" data-layout="masonry" title="Masonry Layout">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                        <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                        <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+                    </svg>
+                    <span>Masonry</span>
+                </button>
+                <button class="view-btn" data-layout="grid" title="Uniform Grid Layout">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+                    <span>Uniform</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Category Filters with Live Counts -->
+        <nav class="filters" aria-label="Category filters">
+            <button class="active" data-category="all">All <span class="count" id="count-all">0</span></button>
+            <button data-category="nature">Nature <span class="count" id="count-nature">0</span></button>
+            <button data-category="architecture">Architecture <span class="count"
+                    id="count-architecture">0</span></button>
+            <button data-category="animals">Wildlife <span class="count" id="count-animals">0</span></button>
+            <button data-category="favorites">♥ Favorites <span class="count" id="count-favorites">0</span></button>
+        </nav>
+
+        <!-- Gallery Grid -->
+        <section class="gallery masonry" id="gallery" aria-live="polite"></section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
